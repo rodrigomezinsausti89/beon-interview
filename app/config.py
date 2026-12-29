@@ -8,6 +8,8 @@ class Settings(BaseSettings):
     llm_api_key: str = ""
     llm_model: str = "openai/gpt-oss-20b"
     timeout_seconds: float = 20
+    max_distance: float = 0.6  # max cosine distance for a hit
+    top_k: int = 3
 
 
 settings = Settings()

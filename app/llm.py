@@ -28,7 +28,7 @@ class LLMClient:
             )
         except OpenAIError as error:
             raise LLMUnavailable(str(error)) from error
-        text = response.choices[0].message.content
-        if not text:
+        text = response.choices[0].message.content if response.choices else None
+        if not text or not text.strip():
             raise LLMUnavailable("Empty answer")
         return text
